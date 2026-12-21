@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reload Brand Portal &amp; Digital Archive — Detail Proyek React JS &amp; Node JS · Ardhie</title>
-<meta name="description" content="Studi kasus perancangan web portal dan arsip digital interaktif Reload Brand berbasis React JS dan Node.js oleh Muhammad Ardhie.">
+<title>Reload Brand Portal &amp; Digital Archive, Detail Proyek React &amp; Node.js · Ardhie</title>
+<meta name="description" content="Studi kasus web portal dan arsip digital Reload Brand berbasis React JS dan Node.js oleh Muhammad Ardhie.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,21 +197,20 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   <header class="hero">
     <div class="paper pin" style="--r:-.6deg">
       <span class="tape blue"></span>
-      <span class="dymo">React JS &amp; Node JS</span>
+      <span class="dymo">React · Node.js</span>
       <h1>Reload <span class="mark">Brand Portal</span></h1>
-      <p class="lead">Portal arsip digital dan katalog web interaktif berbasis React JS dan backend Node.js. Menghadirkan eksplorasi visual dinamis untuk pengunjung publik serta dashboard administrasi yang modular dan terisolasi untuk pengelolaan aset brand.</p>
+      <p class="lead">Portal arsip digital dan katalog brand berbasis React JS dan backend Node.js. Pengunjung publik bisa menelusuri katalog rilisan, sementara admin mengelola aset brand lewat dashboard terpisah.</p>
       <dl class="meta">
-        <dt>Peran</dt><dd>Full-Stack Web Engineer (React &amp; Node.js)</dd>
+        <dt>Peran</dt><dd>Full-Stack Web Developer (React &amp; Node.js)</dd>
         <dt>Tahun</dt><dd>2024</dd>
         <dt>Durasi</dt><dd>4 Bulan</dd>
-        <dt>Tim</dt><dd>Mandiri</dd>
+        <dt>Tim</dt><dd>Kolaborasi Akademik</dd>
       </dl>
       <div class="tags">
-        <span class="chip">React JS</span>
-        <span class="chip">Node.js</span>
         <span class="chip">REST API</span>
         <span class="chip">Component Architecture</span>
         <span class="chip">Admin Dashboard</span>
+        <span class="chip">SPA Catalog</span>
       </div>
       <div class="tags">
         <a class="btn" href="https://github.com/Reload-Brand-Portal-Digital-Archive" target="_blank" rel="noopener noreferrer">Buka GitHub (Reload-Brand) ↗</a>
@@ -252,13 +251,12 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape yellow"></span>
           <span class="dymo stage">Tahap 1</span>
-          <h3>Pengumpulan Requirement</h3>
-          <p>Menggali kebutuhan platform arsip digital dari sisi kurasi brand dan kemudahan eksplorasi katalog pengunjung.</p>
+          <h3>Menggali Kebutuhan Portal</h3>
+          <p>Saya memetakan kebutuhan dari dua sisi: pengunjung yang ingin menelusuri katalog rilisan brand dengan cepat, dan admin yang mengurus arsip aset.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Diskusi requirement memetakan kebutuhan sistem arsip digital: kemampuan pencarian katalog yang instan tanpa reload halaman, kategorisasi rilisan multi-musim, serta antarmuka yang mencerminkan karakter identitas visual brand.</p>
-              <p>Pengguna membutuhkan akses cepat ke riwayat rilisan produk, galeri visual berkualitas tinggi, serta modul admin yang memudahkan kurasi berkas arsip.</p>
+              <p>Untuk pengunjung, portal harus bisa mencari dan menyaring rilisan multi-musim tanpa reload halaman. Untuk admin, dibutuhkan panel khusus untuk mengunggah gambar, mengisi metadata, dan menyusun kurasi arsip.</p>
             </div>
           </details>
         </div>
@@ -278,13 +276,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape"></span>
           <span class="dymo stage">Tahap 2</span>
-          <h3>Penyusunan FR &amp; NFR</h3>
-          <p>Menyusun kebutuhan fungsional katalog arsip dan non-fungsional performa antarmuka Single Page Application (SPA).</p>
+          <h3>Menyusun FR &amp; NFR</h3>
+          <p>Saya menuliskan daftar kebutuhan fungsional katalog arsip serta target performa Single Page Application (SPA) di sisi frontend dan REST API di Node.js.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Kebutuhan fungsional memprioritaskan fitur pencarian dinamis, filter kategori, detail arsip interaktif, dan panel admin untuk manajemen data aset.</p>
-              <p>Kebutuhan non-fungsional menekankan First Contentful Paint (FCP) di bawah 1 detik, responsivitas lintas perangkat (mobile, tablet, desktop), dan transisi halaman yang mulus.</p>
+              <p>Kebutuhan fungsional mencsayap pencarian dinamis, filter kategori, modal detail arsip, dan dashboard admin untuk CRUD data aset.</p>
+              <p>Kebutuhan non-fungsional berfokus pada waktu muat awal yang singkat, tampilan rapi dari layar ponsel sampai desktop, serta perpindahan halaman tanpa reload penuh.</p>
             </div>
           </details>
         </div>
@@ -304,13 +302,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape blue"></span>
           <span class="dymo stage">Tahap 3</span>
-          <h3>Diagram Use Case &amp; Alur Peran</h3>
-          <p>Merumuskan batas peran interaksi antara publik yang mengeksplorasi arsip katalog brand dan administrator yang mengelola entri aset.</p>
+          <h3>Diagram Use Case &amp; Batas Peran</h3>
+          <p>Saya memisahkan alur interaksi antara pengunjung publik yang hanya melihat arsip dan admin yang berhak mengubah data di server Node.js.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Pemetaan Use Case membagi sistem menjadi dua zona: Zona Publik dengan penekanan pada kecepatan muat, filter kategori dinamis, dan navigasi visual yang estetik; serta Zona Admin untuk kurasi aset, upload gambar, dan validasi metadata.</p>
-              <p>Pemisahan alur ini memastikan hak akses terisolasi secara ketat dan mencegah kebocoran endpoint manajemen ke publik.</p>
+              <p>Zona Publik hanya mengakses endpoint baca untuk katalog dan filter kategori. Zona Admin memegang akses tulis: mengunggah berkas gambar, mengedit metadata rilisan, dan menghapus arsip.</p>
+              <p>Pemisahan ini menjaga agar rute pengelolaan aset di REST API tidak bisa diakses oleh pengunjung biasa.</p>
             </div>
           </details>
         </div>
@@ -330,13 +328,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape yellow"></span>
           <span class="dymo stage">Tahap 4</span>
-          <h3>Perancangan Wireframe &amp; Komponen</h3>
-          <p>Mengadopsi pendekatan Component-Driven Development untuk memecah UI menjadi blok modular yang dapat digunakan kembali.</p>
+          <h3>Wireframe &amp; Komponen React</h3>
+          <p>Saya memecah tampilan menjadi komponen UI kecil yang bisa dipakai ulang di berbagai halaman.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Komponen navigasi header, kartu katalog arsip, filter badge, dan modal detail dirancang terpisah dengan props yang terdokumentasi rapi.</p>
-              <p>Manajemen state lokal dan global dirancang agar perubahan filter pencarian dapat merender ulang katalog dalam hitungan milidetik tanpa me-reload browser.</p>
+              <p>Header navigasi, kartu katalog arsip, badge filter, dan modal detail saya buat sebagai komponen terpisah dengan props yang jelas.</p>
+              <p>State filter dan pencarian saya sambungkan ke daftar katalog, jadi saat pengguna memilih kategori, tampilan langsung berubah tanpa me-reload browser.</p>
             </div>
           </details>
         </div>
@@ -368,13 +366,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   <!-- ====== CATATAN PELAJARAN ====== -->
   <section aria-labelledby="belajar-judul">
     <div class="sec-head">
-      <h2 id="belajar-judul">Yang kupelajari</h2>
+      <h2 id="belajar-judul">Yang saya pelajari</h2>
       <span class="hand">singkat saja</span>
     </div>
     <div class="stickies">
-      <div class="sticky pin">Dekomposisi komponen kecil menghasilkan hierarki kode yang jauh lebih mudah dirawat dan diskalakan.</div>
-      <div class="sticky pin">Pemisahan layout publik dan admin dashboard menjaga efisiensi memory serta performa rendering browser.</div>
-      <div class="sticky pin">Umpan balik mikro (hover dan micro-transitions) membuat penjelajahan arsip digital terasa menyenangkan.</div>
+      <div class="sticky pin">Memecah UI React menjadi komponen kecil bikin perbaikan tampilan di satu tempat tidak merusak halaman lain.</div>
+      <div class="sticky pin">Memisahkan layout publik dan dashboard admin menjaga halaman katalog tetap ringan karena tidak ikut memuat modul CRUD.</div>
+      <div class="sticky pin">Menyelaraskan format response REST API di Node.js dengan props komponen React mengurangi bug saat menampilkan data arsip.</div>
     </div>
   </section>
   <!-- ====== PENUTUP ====== -->

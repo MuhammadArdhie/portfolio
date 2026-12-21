@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sistem Informasi Manajemen FTSP ITENAS - Detail Proyek Laravel · Ardhie</title>
-<meta name="description" content="Studi kasus pengembangan sistem informasi manajemen Fakultas Teknik Sipil dan Perencanaan (FTSP) ITENAS Bandung berbasis Laravel oleh Muhammad Ardhie.">
+<title>Seminar Mansoer Wiratmadja (FTSP ITENAS), Detail Proyek Laravel · Ardhie</title>
+<meta name="description" content="Studi kasus portal Seminar Nasional Mansoer Wiratmadja untuk FTSP ITENAS Bandung berbasis Laravel oleh Muhammad Ardhie.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,19 +188,16 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   <header class="hero">
     <div class="paper pin" style="--r:-.6deg">
       <span class="tape blue"></span>
-      <span class="dymo">Laravel Web System</span>
+      <span class="dymo">Laravel · PHP &amp; MySQL</span>
       <h1>SEMINAR <span class="mark">MANSOER WIRATMADJA</span></h1>
-      <p class="lead">Sistem informasi manajemen terintegrasi berbasis Laravel yang dikembangkan untuk Fakultas Teknik Sipil dan Perencanaan (FTSP) ITENAS Bandung. Menangani alur operasional, tata kelola data fakultas, dan pelaporan manajerial dengan arsitektur MVC terstruktur.</p>
+      <p class="lead">Portal seminar dan sistem pengelolaan acara berbasis Laravel untuk Fakultas Teknik Sipil dan Perencanaan (FTSP) ITENAS Bandung. Menangani pendaftaran peserta, pengumpulan paper, jadwal acara, dan manajemen konten berbasis peran.</p>
       <dl class="meta">
-        <dt>Peran</dt><dd>Full-Stack / Backend Engineer</dd>
+        <dt>Peran</dt><dd>Full-Stack / Backend Developer</dd>
         <dt>Tahun</dt><dd>2024</dd>
         <dt>Durasi</dt><dd>4 Bulan</dd>
-        <dt>Tim</dt><dd>Tim Pengembang FTSP &amp; ITENAS</dd>
+        <dt>Tim</dt><dd>Mandiri</dd>
       </dl>
       <div class="tags">
-        <span class="chip">Laravel</span>
-        <span class="chip">PHP</span>
-        <span class="chip">MySQL Database</span>
         <span class="chip">MVC Architecture</span>
         <span class="chip">Role-Based Access Control</span>
         <span class="chip">FTSP ITENAS</span>
@@ -217,7 +214,7 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
           <video controls preload="metadata" playsinline poster="" src="assets/Laravel%20Dev/demo_laravel.mp4"></video>
         </div>
       </div>
-      <p class="tv-note">demo singkat sistem SIM FTSP ITENAS, putar video di atas</p>
+      <p class="tv-note">demo singkat portal Seminar Mansoer Wiratmadja, putar video di atas</p>
     </div>
   </header>
 
@@ -244,12 +241,12 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape yellow"></span>
           <span class="dymo stage">Tahap 1</span>
-          <h3>Penggalian Kebutuhan bersama Dekan FTSP</h3>
-          <p>Melakukan elisitasi kebutuhan manajerial dan operasional langsung bersama Pimpinan Dekanat FTSP ITENAS Bandung.</p>
+          <h3>Gali Kebutuhan Bersama Dekan FTSP</h3>
+          <p>Saya berdiskusi langsung dengan Pimpinan Dekanat FTSP ITENAS Bandung untuk memahami alur kerja panitia seminar dan kebutuhan informasi untuk peserta.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Wawancara langsung bersama Dekan FTSP ITENAS dilakukan guna menyelaraskan sasaran strategis fakultas dengan hasil akhir aplikasi yang akan dibangun.</p>
+              <p>Dari wawancara langsung dengan Dekan FTSP ITENAS, saya memetakan alur acara Seminar Nasional Mansoer Wiratmadja supaya fitur yang dibangun sesuai dengan proses administrasi fakultas.</p>
             </div>
           </details>
         </div>
@@ -269,8 +266,8 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape"></span>
           <span class="dymo stage">Tahap 2</span>
-          <h3>Penyusunan FR &amp; NFR FTSP</h3>
-          <p>Memetakan kebutuhan fungsional multi-peran (Staf Admin dan Pengunjung Web) serta kebutuhan non-fungsional seperti keandalan dan keamanan data.</p>
+          <h3>Menyusun FR &amp; NFR</h3>
+          <p>Saya memisahkan kebutuhan untuk dua peran utama: Staf Admin yang mengatur jadwal, pembicara, sponsor, serta panitia, dan Pengunjung Web yang mendaftar acara serta mengumpulkan paper.</p>
         </div>
       </article>
 
@@ -308,15 +305,15 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape blue"></span>
           <span class="dymo stage">Tahap 3</span>
-          <h3>Perancangan Arsitektur Sistem</h3>
-          <p>Sebelum mulai menulis kode, arsitektur sistem dirancang terlebih dahulu agar kebutuhan fitur, alur komponen, dan struktur datanya jelas terpetakan.</p>
+          <h3>Merancang Arsitektur Sistem</h3>
+          <p>Sebelum menulis kode Laravel, saya menyusun diagram alur, komponen, dan struktur tabel database agar relasi datanya jelas sejak awal.</p>
           
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Use case diagram dipakai untuk memetakan alur dan peran pengguna. Di sini ada dua aktor utama: <strong>Admin</strong> yang mengelola seluruh konten seminar (jadwal, pembicara, publikasi, sponsor, hingga kepanitiaan), serta <strong>Calon peserta</strong> (mahasiswa Itenas maupun publik) yang mengakses informasi agenda, mendaftar acara, dan mengumpulkan berkas paper.</p>
-              <p>Component diagram menggambarkan pemisahan modul sistem, mulai dari halaman dashboard admin, layer controller sebagai pengendali logika dan alur data, sampai antarmuka halaman publik serta mekanisme autentikasi login.</p>
-              <p>Sementara itu, Entity Relationship Diagram (ERD) dirancang dengan tabel <code>events</code> sebagai pusat relasi data, yang terhubung langsung ke tabel jadwal penting, profil pembicara, kepanitiaan, biaya registrasi, hingga tautan pendaftaran dan pengumpulan paper.</p>
+              <p>Use case diagram membagi dua aktor utama: <strong>Admin</strong> yang mengelola konten seminar (jadwal, pembicara, publikasi, sponsor, hingga kepanitiaan), dan <strong>Calon peserta</strong> (mahasiswa Itenas maupun publik) yang membaca agenda, mendaftar acara, dan mengirim berkas paper.</p>
+              <p>Component diagram memisahkan modul dashboard admin, layer controller sebagai pengendali logika, halaman publik, serta autentikasi login.</p>
+              <p>Di Entity Relationship Diagram (ERD), saya menempatkan tabel <code>events</code> sebagai pusat relasi yang terhubung ke tabel jadwal penting, profil pembicara, kepanitiaan, biaya registrasi, serta tautan pendaftaran dan pengumpulan paper.</p>
             </div>
           </details>
         </div>
@@ -343,13 +340,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape yellow"></span>
           <span class="dymo stage">Tahap 4</span>
-          <h3>Perancangan Wireframe Publik &amp; Admin</h3>
-          <p>Menyusun kerangka antarmuka sistem untuk area publik fakultas dan panel operasional administrator.</p>
+          <h3>Wireframe Halaman Publik &amp; Panel Admin</h3>
+          <p>Saya menggambar kerangka layar terpisah antara halaman informasi untuk peserta dan panel kendali untuk panitia.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Wireframe dirancang untuk memisahkan pengalaman pengguna: antarmuka publik yang informatif dan mudah dinavigasi civitas akademika, serta panel kendali admin yang efisien dan padat data untuk percepatan alur kerja staf tata usaha fakultas.</p>
-              <p>Pemisahan wireframe ini mempercepat proses perancangan Blade template dan integrasi komponen stylesheet.</p>
+              <p>Halaman publik saya buat ringkas supaya calon peserta cepat menemukan jadwal dan tombol daftar, sedangkan panel admin fokus pada tabel data dan form input supaya staf tata usaha fakultas bisa memperbarui konten tanpa repot.</p>
+              <p>Pemisahan wireframe ini mempermudah proses penulisan Blade template dan pengaturan stylesheet.</p>
             </div>
           </details>
         </div>
@@ -398,13 +395,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   <!-- ====== CATATAN PELAJARAN ====== -->
   <section aria-labelledby="belajar-judul">
     <div class="sec-head">
-      <h2 id="belajar-judul">Yang kupelajari</h2>
+      <h2 id="belajar-judul">Yang saya pelajari</h2>
       <span class="hand">singkat saja</span>
     </div>
     <div class="stickies">
-      <div class="sticky pin">Diskusi langsung dengan pimpinan Dekanat membuktikan pentingnya memahami proses bisnis nyata sebelum menulis kode.</div>
-      <div class="sticky pin">Struktur MVC Laravel memudahkan tim memelihara dan mengembangkan fitur baru secara modular dan terstandar.</div>
-      <div class="sticky pin">Keamanan berbasis role dan integritas relasi database adalah fondasi terpenting sistem informasi skala institusi.</div>
+      <div class="sticky pin">Bertemu langsung dengan Dekan FTSP membuatku paham alur administrasi acara yang sebenarnya sebelum mulai ngoding.</div>
+      <div class="sticky pin">Pola MVC di Laravel memudahkan saya dan tim membagi pekerjaan antara Blade template, controller, dan migrasi database.</div>
+      <div class="sticky pin">Menempatkan tabel events sebagai pusat relasi ERD menjaga data pembicara, jadwal, dan pendaftar tetap sinkron.</div>
     </div>
   </section>
   <!-- ====== PENUTUP ====== -->

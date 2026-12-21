@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NourishPath — Detail Proyek Mobile Native · Ardhie</title>
-<meta name="description" content="Studi kasus rekayasa aplikasi mobile native Android NourishPath oleh Muhammad Ardhie. Arsitektur MVVM, Room DB, dan Unidirectional Data Flow.">
+<title>NourishPath, Detail Proyek Android · Ardhie</title>
+<meta name="description" content="Studi kasus aplikasi Android Kotlin NourishPath oleh Muhammad Ardhie. Deteksi stunting berbasis API (POST/Response), nutrition facts, arsitektur MVVM, dan Unidirectional Data Flow.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,9 +92,9 @@ h1,h2,h3,p{margin:0}
 .meta dt{font-family:var(--f-type);font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
 .meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.tv{position:relative;background:#14211C;padding:clamp(10px,1.6vw,16px);box-shadow:var(--shadow)}
-.tv .screen{position:relative;aspect-ratio:16 / 9;background:#0B1511;display:grid;place-items:center;overflow:hidden}
-.tv video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.tv{position:relative;width:100%;max-width:340px;margin:0 auto;background:#14211C;padding:clamp(10px,1.6vw,14px);box-shadow:var(--shadow)}
+.tv .screen{position:relative;aspect-ratio:9 / 16;background:#0B1511;display:grid;place-items:center;overflow:hidden}
+.tv video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:cover}
 .tv video:not([src]),.tv video[src=""]{display:none}
 .tv-note{margin-top:14px;text-align:center;font-family:var(--f-hand);font-size:28px;line-height:1;color:var(--hl);transform:rotate(-1.5deg)}
 
@@ -189,21 +189,20 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   <header class="hero">
     <div class="paper pin" style="--r:-.6deg">
       <span class="tape blue"></span>
-      <span class="dymo">Android Native</span>
+      <span class="dymo">Android · Kotlin</span>
       <h1>Nourish<span class="mark">Path</span></h1>
-      <p class="lead">Aplikasi mobile native Android untuk pemantauan nutrisi dan pelacakan asupan gizi harian pengguna. Dirancang dengan pola arsitektur modern MVVM dari sketsa alur hingga antarmuka yang responsif.</p>
+      <p class="lead">Aplikasi Android untuk deteksi dini stunting dan pemantauan gizi yang terhubung langsung ke API. Pengguna mengirim data tinggi badan, berat badan, dan usia lewat request POST untuk mendapat status stunting dari response server, lalu mengisi makanan yang dikonsumsi agar aplikasi menampilkan nutrition facts serta nutrisi yang masih perlu dipenuhi.</p>
       <dl class="meta">
         <dt>Peran</dt><dd>Android Developer</dd>
         <dt>Tahun</dt><dd>2024</dd>
         <dt>Durasi</dt><dd>3 Bulan</dd>
-        <dt>Tim</dt><dd>Mandiri / Kolaborasi Akademik</dd>
+        <dt>Tim</dt><dd>Kolaborasi Akademik</dd>
       </dl>
       <div class="tags">
-        <span class="chip">Kotlin</span>
-        <span class="chip">Android SDK</span>
         <span class="chip">MVVM</span>
-        <span class="chip">Room DB</span>
+        <span class="chip">REST API (POST)</span>
         <span class="chip">Flow &amp; Coroutines</span>
+        <span class="chip">Android SDK</span>
       </div>
       <div class="tags">
         <a class="btn" href="https://github.com/Nourish-Path" target="_blank" rel="noopener noreferrer">Buka GitHub (Nourish-Path) ↗</a>
@@ -244,13 +243,12 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape yellow"></span>
           <span class="dymo stage">Tahap 1</span>
-          <h3>Perumusan Masalah &amp; Requirement</h3>
-          <p>Pengumpulan requirement dilakukan melalui diskusi bersama tim dengan pendekatan riset terstruktur: mencari latar belakang masalah, tujuan pengembangan, dan rumusan masalah yang jelas.</p>
+          <h3>Masalah &amp; Kebutuhan Aplikasi</h3>
+          <p>Saya memulai proyek ini dari kebutuhan untuk memantau risiko stunting dan kecukupan gizi anak secara cepat lewat ponsel, dengan perhitungan yang terhubung ke server API.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Melalui sesi diskusi intensif, tim membedah latar belakang kendala pencatatan pola makan harian, menetapkan tujuan aplikasi yang ingin dicapai, serta merumuskan masalah teknis yang harus diselesaikan.</p>
-              <p>Dari rumusan tersebut, disepakati kebutuhan sistem inti: alur pencatatan yang praktis dengan katalog makanan terstruktur, kalkulasi otomatis makronutrisi (karbohidrat, protein, lemak), serta mekanisme penyimpanan lokal agar aplikasi tetap dapat digunakan secara offline.</p>
+              <p>Lewat diskusi bersama tim, kami menyepakati alur dua tahap: pengguna mengirim tinggi badan, berat badan, dan usia lewat request POST untuk menerima status stunting dari response API, lalu mencatat makanan yang dikonsumsi agar aplikasi menampilkan nutrition facts serta nutrisi yang perlu dipenuhi.</p>
             </div>
           </details>
         </div>
@@ -270,13 +268,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape"></span>
           <span class="dymo stage">Tahap 2</span>
-          <h3>Penyusunan FR &amp; NFR</h3>
-          <p>Memetakan kebutuhan fungsional (FR) seperti modul log nutrisi dan kalkulator target harian, serta kebutuhan non-fungsional (NFR) untuk latensi rendah dan efisiensi memori.</p>
+          <h3>Menyusun FR &amp; NFR</h3>
+          <p>Saya memetakan kebutuhan fungsional (FR) seperti pengiriman data antropometri ke API dan tampilan nutrition facts, serta kebutuhan non-fungsional (NFR) untuk respons jaringan dan kelancaran UI.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Kebutuhan Fungsional (FR) diprioritaskan menjadi 4 pilar utama: manajemen profil dan target kalori, pencarian katalog nutrisi makanan, pencatatan log harian (sarapan, makan siang, makan malam, cemilan), dan laporan ringkasan visual berkala.</p>
-              <p>Kebutuhan Non-Fungsional (NFR) menekankan performa UI responsif (60 FPS rendering tanpa dropped frames), waktu startup aplikasi di bawah 1.5 detik, serta keamanan penyimpanan data lokal pengguna menggunakan Room ORM terenkripsi.</p>
+              <p>Kebutuhan fungsional mencakup input tinggi badan, berat badan, dan usia (POST ke API untuk cek status stunting), input makanan yang dikonsumsi, tampilan nutrition facts, dan daftar nutrisi yang perlu dipenuhi.</p>
+              <p>Untuk kebutuhan non-fungsional, saya menargetkan transisi layar yang mulus, penanganan state loading/error saat komunikasi API, dan waktu buka aplikasi yang singkat.</p>
             </div>
           </details>
         </div>
@@ -296,8 +294,8 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape blue"></span>
           <span class="dymo stage">Tahap 3</span>
-          <h3>Perancangan Wireframe &amp; Alur UI</h3>
-          <p>Merancang kerangka tata letak antarmuka sebelum tahap implementasi visual, memastikan alur navigasi intuitif dan mudah diakses satu tangan.</p>
+          <h3>Wireframe &amp; Alur Layar</h3>
+          <p>Sebelum menulis kode XML/UI, saya membuat sketsa tata letak layar agar alur pindah antar-menu terasa ringkas dan nyaman dijangkau satu tangan.</p>
         </div>
       </article>
 
@@ -322,13 +320,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
         <div class="paper note pin">
           <span class="tape yellow"></span>
           <span class="dymo stage">Tahap 4</span>
-          <h3>Arsitektur Sistem &amp; Use Case</h3>
-          <p>Penerapan arsitektur MVVM (Model-View-ViewModel) dengan Unidirectional Data Flow untuk memisahkan logika data dari lifecycle antarmuka Android.</p>
+          <h3>Arsitektur MVVM &amp; Use Case</h3>
+          <p>Saya memakai pola MVVM (Model-View-ViewModel) dengan Unidirectional Data Flow agar komunikasi API dan logika data terpisah dari lifecycle layar Android.</p>
           <details>
             <summary>Baca selengkapnya</summary>
             <div class="more">
-              <p>Lapisan UI (Activity &amp; Fragment) hanya bertanggung jawab merender StateFlow yang dipancarkan oleh ViewModel, menjamin antarmuka tahan terhadap perubahan orientasi layar dan event lifecycle Android.</p>
-              <p>Lapisan Repository menjadi perantara tunggal (single source of truth) yang mengelola entitas database Room, menjamin integritas data offline-first secara konsisten.</p>
+              <p>Lapisan UI (Activity dan Fragment) hanya membaca StateFlow dari ViewModel, jadi tampilan tidak mudah reset atau rusak saat orientasi layar berubah maupun saat menunggu response API.</p>
+              <p>Lapisan Repository menjadi satu-satunya jalur yang mengatur request POST dan parsing response dari API, sehingga alur data dari server ke layar tetap rapi.</p>
             </div>
           </details>
         </div>
@@ -366,7 +364,7 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
       </figure>
       <figure class="polaroid pin">
         <span class="tape blue"></span>
-        <div class="shot tall"><img alt="Pengaturan Profil & Target Kalori" src="assets/Android%20Dev/5.png"></div>
+        <div class="shot tall"><img alt="Daftar artikel edukatif nutrisi di NourishPath" src="assets/Android%20Dev/5.png"></div>
         <figcaption>List Artikel Edukatif</figcaption>
       </figure>
     </div>
@@ -375,13 +373,13 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   <!-- ====== CATATAN PELAJARAN ====== -->
   <section aria-labelledby="belajar-judul">
     <div class="sec-head">
-      <h2 id="belajar-judul">Yang kupelajari</h2>
+      <h2 id="belajar-judul">Yang saya pelajari</h2>
       <span class="hand">singkat saja</span>
     </div>
     <div class="stickies">
-      <div class="sticky pin">Pemisahan pola MVVM mempermudah refactoring dan debugging saat data layer bertambah kompleks.</div>
-      <div class="sticky pin">Pendekatan offline-first dengan Room DB memberikan UX mulus tanpa ketergantungan sinyal internet.</div>
-      <div class="sticky pin">Elisitasi requirement yang matang di awal menghemat banyak waktu saat implementasi kode antarmuka.</div>
+      <div class="sticky pin">Memisahkan UI dan ViewModel lewat MVVM bikin bug lebih mudah dilacak saat menangani request POST dan response API.</div>
+      <div class="sticky pin">Menangani loading dan error state di satu alur StateFlow menjaga layar tetap stabil saat aplikasi menunggu hasil cek stunting dari server.</div>
+      <div class="sticky pin">Menggambar wireframe dan daftar FR/NFR di awal mencegah perubahan layar berulang saat sudah mulai ngoding.</div>
     </div>
   </section>
   <!-- ====== PENUTUP ====== -->
@@ -389,7 +387,7 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
     <span class="type">Ardhie · Sistem Informasi, ITENAS Bandung</span>
     <div class="end-links">
       <a class="back" href="index.html">← Semua proyek</a>
-      <a class="back" href="react.html">Proyek berikutnya: React &amp; Node →</a>
+      <a class="back" href="flutter.html">Proyek berikutnya: Flutter →</a>
     </div>
   </footer>
 </div>
@@ -452,6 +450,23 @@ dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;fo
   });
   document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+
+  var v = document.querySelector('.tv video');
+  var scr = document.querySelector('.tv .screen');
+  if (v && scr) {
+    var syncVideoFit = function () {
+      if (!v.videoWidth || !v.videoHeight) return;
+      if (v.videoHeight >= v.videoWidth) {
+        scr.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
+        v.style.objectFit = 'contain';
+      } else {
+        scr.style.aspectRatio = '9 / 16';
+        v.style.objectFit = 'cover';
+      }
+    };
+    if (v.readyState >= 1) syncVideoFit();
+    else v.addEventListener('loadedmetadata', syncVideoFit);
+  }
 })();
 </script>
 <script src="js/main.js"></script>

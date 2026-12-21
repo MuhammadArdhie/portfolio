@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchtower, Detail Proyek Flutter · Ardhie</title>
+<meta name="description" content="Studi kasus perancangan dan implementasi aplikasi Flutter Watchtower oleh Muhammad Ardhie: Use Case, PRD, Material Clean Design System, Data Transfer Object, dan UI Widget.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mat:#1E5B4D; --paper:#F2F4EE; --photo:#FBFBF7; --ink:#14211C; --ink-soft:#3E4E47;
+  --kraft:#C9A06B; --hl:#FFE45C; --red:#B3401A; --muted:#BFD8CC; --text-on-mat:#F0F6F1;
+  --f-head:'Bricolage Grotesque','Segoe UI',sans-serif;
+  --f-type:'Special Elite','Courier New',monospace;
+  --f-hand:'Caveat','Comic Sans MS',cursive;
+  --shadow:0 1px 1px rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:#FFE45C;color:#14211C}
+::-moz-selection{background:#FFE45C;color:#14211C}
+body{
+  margin:0; color:var(--text-on-mat); font-family:var(--f-head); line-height:1.6;
+  background-color:var(--mat);
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px;
+  overflow-x:hidden;
+}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible,.shot img:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.wrap{max-width:calc(1200px + 2 * clamp(16px,4vw,56px));margin:0 auto;padding:0 clamp(16px,4vw,56px) 56px}
+h1,h2,h3,p{margin:0}
+.type{font-family:var(--f-type)}
+.hand{font-family:var(--f-hand)}
+.mark{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+
+/* ---------- komponen scrapbook ---------- */
+.pin{transform:rotate(var(--r,0deg));transition:transform .25s ease}
+.pin:hover{transform:rotate(0deg) scale(1.02);position:relative;z-index:5}
+.paper{
+  position:relative; color:var(--ink); padding:clamp(22px,3.6vw,40px);
+  background-color:var(--paper);
+  background-image:linear-gradient(rgba(60,110,150,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(60,110,150,.14) 1px,transparent 1px);
+  background-size:22px 22px; box-shadow:var(--shadow);
+}
+.tape{
+  position:absolute; top:-13px; left:50%; width:104px; height:27px; margin-left:-52px; transform:rotate(-3deg);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.4) 0 5px,rgba(255,255,255,0) 5px 10px),rgba(242,139,168,.9);
+  clip-path:polygon(0 0,5% 20%,0 40%,5% 60%,0 80%,5% 100%,95% 100%,100% 80%,95% 60%,100% 40%,95% 20%,100% 0);
+  pointer-events:none;
+}
+.tape.blue{background:repeating-linear-gradient(135deg,rgba(255,255,255,.4) 0 5px,rgba(255,255,255,0) 5px 10px),rgba(124,195,232,.92)}
+.tape.yellow{background:repeating-linear-gradient(135deg,rgba(255,255,255,.4) 0 5px,rgba(255,255,255,0) 5px 10px),rgba(244,211,94,.92)}
+.dymo{display:inline-block;background:var(--ink);color:#fff;font-family:var(--f-type);font-size:15px;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;transform:rotate(-1.5deg)}
+.chip{display:inline-block;padding:6px 14px;background:#fff;border:1.5px solid var(--ink);font-family:var(--f-type);font-size:15px;color:var(--ink)}
+.chip.todo{border-style:dashed}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-weight:700;font-size:16px;text-decoration:none;background:var(--hl);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+/* ---------- foto polaroid + placeholder ---------- */
+.polaroid{position:relative;margin:0;background:var(--photo);padding:12px 12px 0;box-shadow:var(--shadow)}
+.polaroid figcaption{padding:10px 4px 14px;font-family:var(--f-hand);font-size:27px;line-height:1.1;color:var(--ink);text-align:center}
+.shot{
+  position:relative; aspect-ratio:4 / 3; overflow:hidden;
+  background:repeating-linear-gradient(45deg,#DCE6E0 0 12px,#E8EFEA 12px 24px);
+  display:grid; place-items:center;
+}
+.shot::before{content:attr(data-label);padding:16px;text-align:center;font-family:var(--f-type);font-size:15px;line-height:1.4;color:var(--ink-soft)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;cursor:zoom-in;background:#fff}
+.shot img:not([src]),.shot img[src=""]{display:none}
+.shot.wide{aspect-ratio:16 / 10}
+.shot.tall{aspect-ratio:3 / 4}
+
+/* ---------- navigasi atas ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:28px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-family:var(--f-type);font-size:15px;text-decoration:none;color:var(--text-on-mat);border:1.5px dashed #8FB8A6}
+.back:hover{background:var(--hl);color:var(--ink)}
+
+/* ---------- hero: ringkasan + video ---------- */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-block:32px 72px}
+.hero > *{flex:1 1 440px;min-width:0}
+.hero h1{font-size:clamp(38px,6vw,72px);line-height:1;letter-spacing:-.025em;font-weight:800;text-wrap:balance;margin-block:18px 20px}
+.hero .lead{font-size:18px;max-width:52ch}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:22px 0 0;padding-top:18px;border-top:1.5px dashed rgba(20,33,28,.4);font-size:16px}
+.meta dt{font-family:var(--f-type);font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tv{position:relative;width:100%;max-width:340px;margin:0 auto;background:#14211C;padding:clamp(10px,1.6vw,14px);box-shadow:var(--shadow)}
+.tv .screen{position:relative;aspect-ratio:9 / 16;background:#0B1511;display:grid;place-items:center;overflow:hidden}
+.tv video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:cover}
+.tv video:not([src]),.tv video[src=""]{display:none}
+.tv-note{margin-top:14px;text-align:center;font-family:var(--f-hand);font-size:28px;line-height:1;color:var(--hl);transform:rotate(-1.5deg)}
+
+/* ---------- judul bagian ---------- */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(32px,4.6vw,52px);line-height:1;letter-spacing:-.02em;font-weight:800;color:var(--text-on-mat);text-wrap:balance}
+.sec-head .hand{font-size:28px;color:var(--hl);transform:rotate(-2deg)}
+
+/* ---------- album: satu tahap = satu halaman ---------- */
+.album{display:flex;flex-direction:column;gap:72px;padding-block:24px 80px}
+.chapter{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.chapter > *{flex:1 1 400px;min-width:0}
+@media (min-width:900px){.chapter:nth-child(even) .photos{order:2}}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:14px}
+.photos .polaroid:nth-child(odd){--r:-2.2deg}
+.photos .polaroid:nth-child(even){--r:2deg}
+
+.chapter:nth-child(odd) .note{--r:.6deg}
+.chapter:nth-child(even) .note{--r:-.6deg}
+.stage{display:inline-block;margin-bottom:14px}
+.note h3{font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.015em;font-weight:800;margin-bottom:12px;text-wrap:balance}
+.note p{font-size:17px;max-width:54ch}
+details{margin-top:14px;display:flex;flex-direction:column-reverse;align-items:flex-start}
+summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-family:var(--f-type);font-size:15px;color:var(--red);border:2px dashed var(--red);padding:0 14px;list-style:none;margin-top:14px;transition:background .15s ease,transform .15s ease}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";margin-right:8px;font-weight:700}
+details[open] summary::before{content:"–"}
+details .more{width:100%;padding-top:16px;border-top:1.5px dashed rgba(20,33,28,.35);display:flex;flex-direction:column;gap:12px;overflow:hidden;max-height:0;opacity:0;transform:translateY(-12px);transition:max-height .42s cubic-bezier(0.2,0.95,0.3,1),opacity .32s cubic-bezier(0.2,0.95,0.3,1),transform .42s cubic-bezier(0.2,0.95,0.3,1)}
+details.is-open .more,details[open] .more{max-height:520px;opacity:1;transform:translateY(0)}
+
+/* ---------- galeri hasil sejajar miring bergaya scrapbook ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:36px 24px;padding:16px 6px 72px}
+.gallery .polaroid:nth-child(even){margin-top:16px}
+.gallery .polaroid:nth-child(4n+1){--r:-2.8deg}
+.gallery .polaroid:nth-child(4n+2){--r:2.4deg}
+.gallery .polaroid:nth-child(4n+3){--r:-1.8deg}
+.gallery .polaroid:nth-child(4n){--r:2.6deg}
+.gallery .polaroid:hover{transform:rotate(0deg) scale(1.02);position:relative;z-index:10}
+.gallery .shot{aspect-ratio:3 / 4}
+.gallery .shot.tall{aspect-ratio:9 / 16}
+.gallery .shot.wide{aspect-ratio:16 / 10}
+@media (max-width:600px){
+  .gallery .polaroid:nth-child(even){margin-top:0}
+}
+
+/* ---------- catatan pelajaran ---------- */
+.stickies{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;padding:10px 6px 72px}
+.sticky{position:relative;min-height:190px;padding:22px;color:var(--ink);font-family:var(--f-hand);font-size:27px;line-height:1.12;font-weight:700;box-shadow:var(--shadow)}
+.sticky:nth-child(3n+1){background:#FFE066;--r:-3deg}
+.sticky:nth-child(3n+2){background:#F7A8C4;--r:2deg}
+.sticky:nth-child(3n){background:#A8E6A1;--r:-1.5deg}
+
+/* ---------- penutup ---------- */
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-top:32px;border-top:2px dashed rgba(191,216,204,.5)}
+.end .type{font-size:15px;color:var(--muted)}
+.end-links{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- lightbox (size medium selaras) ---------- */
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,800px);max-height:90vh;margin:auto;overflow:visible}
+dialog::backdrop{background:rgba(10,20,16,.85);backdrop-filter:blur(3px)}
+dialog img{display:block;margin:0 auto;border:10px solid var(--photo);box-shadow:var(--shadow);object-fit:contain}
+dialog button{display:block;margin:14px auto 0;min-height:44px;padding:0 22px;font-family:var(--f-type);font-size:15px;background:var(--hl);color:var(--ink);border:2px solid var(--ink);cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pin,.btn{transition:none}
+  .pin:hover{transform:rotate(var(--r,0deg))}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- ====== ATAS ====== -->
+  <nav class="top" aria-label="Navigasi">
+    <span class="dymo">Detail Proyek · Flutter Dev</span>
+    <a class="back" href="index.html">← Kembali ke portofolio</a>
+  </nav>
+
+  <!-- ====== RINGKASAN + VIDEO ====== -->
+  <header class="hero">
+    <div class="paper pin" style="--r:-.6deg">
+      <span class="tape blue"></span>
+      <span class="dymo">Flutter · Dart</span>
+      <h1>Watch<span class="mark">tower</span></h1>
+      <p class="lead">Aplikasi manajemen jadwal dan pengingat pribadi berbasis kalender tanggal-jam. Saya merancangnya agar notifikasi lokal tetap berbunyi saat offline, dilengkapi sesi persisten dan kunci PIN lokal.</p>
+      <dl class="meta">
+        <dt>Peran</dt><dd>Flutter Developer &amp; Product Spec</dd>
+        <dt>Tahun</dt><dd>2026</dd>
+        <dt>Fokus</dt><dd>Use Case, PRD, Design System, UI Widget</dd>
+        <dt>Tim</dt><dd>Mandiri</dd>
+      </dl>
+      <div class="tags">
+        <span class="chip">Data Transfer Object</span>
+        <span class="chip">Material Design 3</span>
+        <span class="chip">Local Notifications</span>
+        <span class="chip">PIN Lock</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="tv pin" style="--r:1.5deg">
+        <span class="tape yellow"></span>
+        <div class="screen">
+          <video controls preload="metadata" playsinline poster="" src="assets/Flutter%20Dev/Flutter_Project.mp4"></video>
+        </div>
+      </div>
+      <p class="tv-note">demo aplikasi Watchtower, putar video di atas</p>
+    </div>
+  </header>
+
+  <!-- ====== ALBUM PROSES ====== -->
+  <section aria-labelledby="album-judul">
+    <div class="sec-head">
+      <h2 id="album-judul">Album <span class="mark" style="color:var(--ink)">proses</span></h2>
+      <span class="hand">use case, PRD, lalu design system</span>
+    </div>
+
+    <div class="album">
+
+      <!-- TAHAP 1: USE CASE -->
+      <article class="chapter">
+        <div class="photos">
+          <figure class="polaroid pin">
+            <span class="tape"></span>
+            <div class="shot">
+              <img alt="Diagram Use Case aplikasi Watchtower" src="assets/Flutter%20Dev/Usecase.png">
+            </div>
+            <figcaption>Diagram Use Case Watchtower</figcaption>
+          </figure>
+        </div>
+        <div class="paper note pin">
+          <span class="tape yellow"></span>
+          <span class="dymo stage">Tahap 1</span>
+          <h3>Pemetaan Use Case</h3>
+          <p>Saya memulai dari satu diagram Use Case untuk memetakan seluruh aksi pengguna sebelum menulis dokumen spesifikasi.</p>
+          <details>
+            <summary>Baca selengkapnya</summary>
+            <div class="more">
+              <p>Aktor <strong>User</strong> punya tiga kelompok aksi utama: <strong>Manage Schedule</strong> (Create, View, Edit, Delete schedule), <strong>View Activity History</strong>, dan <strong>Set Notification &amp; Reminder</strong> (Set, Snooze, Dismiss reminder).</p>
+              <p>Dari peta ini, saya langsung bisa memisahkan mana data jadwal yang disimpan di server dan mana pengingat yang berjalan lokal di perangkat.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- TAHAP 2: PRD -->
+      <article class="chapter">
+        <div class="photos">
+          <figure class="polaroid pin">
+            <span class="tape blue"></span>
+            <div class="shot wide">
+              <img alt="Konteks dan tujuan produk Watchtower di PRD" src="assets/Flutter%20Dev/PRD/Screenshot%202026-12-21%20175000.png">
+            </div>
+            <figcaption>Konteks &amp; Tujuan Produk</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape yellow"></span>
+            <div class="shot wide">
+              <img alt="Alur proses bisnis inti Watchtower di PRD" src="assets/Flutter%20Dev/PRD/Screenshot%202026-12-21%20174854.png">
+            </div>
+            <figcaption>Alur Proses Bisnis Inti</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape"></span>
+            <div class="shot wide">
+              <img alt="Daftar kebutuhan fungsional FR-01 sampai FR-15" src="assets/Flutter%20Dev/PRD/Screenshot%202026-12-21%20174910.png">
+            </div>
+            <figcaption>Kebutuhan Fungsional (FR-01..15)</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape blue"></span>
+            <div class="shot wide">
+              <img alt="Daftar kebutuhan non-fungsional NFR-01 sampai NFR-06" src="assets/Flutter%20Dev/PRD/Screenshot%202026-12-21%20174914.png">
+            </div>
+            <figcaption>Kebutuhan Non-Fungsional</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape yellow"></span>
+            <div class="shot wide">
+              <img alt="Skenario kritis dan aturan edge case di PRD" src="assets/Flutter%20Dev/PRD/Screenshot%202026-12-21%20175037.png">
+            </div>
+            <figcaption>Skenario Kritis &amp; Edge Cases</figcaption>
+          </figure>
+        </div>
+        <div class="paper note pin">
+          <span class="tape"></span>
+          <span class="dymo stage">Tahap 2</span>
+          <h3>Menulis Product Requirements Document (PRD)</h3>
+          <p>Dari Use Case, saya menyusun PRD lengkap: tujuan produk, tiga alur bisnis inti, 15 kebutuhan fungsional (FR-01..15), 6 kebutuhan non-fungsional (NFR-01..06), dan aturan saat kondisi gagal.</p>
+          <details>
+            <summary>Baca selengkapnya</summary>
+            <div class="more">
+              <p>Alur bisnis saya bagi menjadi tiga siklus: registrasi/login dengan kunci PIN lokal, pembuatan jadwal berbasis sel kalender, dan siklus pengingat lokal (Snooze, Dismiss, serta pembersihan alarm saat Logout).</p>
+              <p>Saya juga menuliskan aturan edge case: notifikasi lokal tetap aktif saat aplikasi ditutup atau offline, izin notifikasi yang ditolak tetap membolehkan simpan jadwal dengan peringatan jelas, dan akses jadwal milik akun lain ditolak backend.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- TAHAP 3: DESIGN SYSTEM -->
+      <article class="chapter">
+        <div class="photos">
+          <figure class="polaroid pin">
+            <span class="tape yellow"></span>
+            <div class="shot wide">
+              <img alt="Ringkasan Material Clean Mobile Design System" src="assets/Flutter%20Dev/Design/Screenshot%202026-12-21%20175158.png">
+            </div>
+            <figcaption>Material Clean Design System</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape blue"></span>
+            <div class="shot wide">
+              <img alt="Token warna semantik Light Mode dan Dark Mode" src="assets/Flutter%20Dev/Design/Screenshot%202026-12-21%20175217.png">
+            </div>
+            <figcaption>Token Warna Semantik</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape"></span>
+            <div class="shot wide">
+              <img alt="Skala tipografi dan penggaris spasi berbasis 4px" src="assets/Flutter%20Dev/Design/Screenshot%202026-12-21%20175223.png">
+            </div>
+            <figcaption>Tipografi &amp; Spasi Base 4px</figcaption>
+          </figure>
+          <figure class="polaroid pin">
+            <span class="tape yellow"></span>
+            <div class="shot wide">
+              <img alt="Komponen tombol, text field, dan hierarki elevasi" src="assets/Flutter%20Dev/Design/Screenshot%202026-12-21%20175235.png">
+            </div>
+            <figcaption>Komponen &amp; Lapisan Elevasi</figcaption>
+          </figure>
+        </div>
+        <div class="paper note pin">
+          <span class="tape blue"></span>
+          <span class="dymo stage">Tahap 3</span>
+          <h3>Menyusun Design System</h3>
+          <p>Sebelum menulis widget Flutter, saya mengunci seluruh token visual dalam <strong>Material Clean Mobile Design System</strong> supaya warna, ukuran teks, jarak, dan state komponen seragam di semua layar.</p>
+          <details>
+            <summary>Baca selengkapnya</summary>
+            <div class="more">
+              <p>Sistem warna memakai 13 token Light Mode dan 12 token Dark Mode berbasis peran semantik (Primary, On Primary, Surface Variant, Outline, Error) tanpa menulis kode hex langsung di dalam widget.</p>
+              <p>Grid spasi memakai kelipatan 4px (xs 4px sampai xxl 32px), target sentuh minimum 48dp Android / 44pt iOS, dan tiga level elevasi untuk membedakan kanvas dasar, kartu jadwal, serta dialog overlay.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ====== GALERI HASIL ====== -->
+  <section aria-labelledby="galeri-judul">
+    <div class="sec-head">
+      <h2 id="galeri-judul">Hasil <span class="mark" style="color:var(--ink)">akhir</span></h2>
+      <span class="hand">klik foto untuk memperbesar</span>
+    </div>
+    <div class="gallery">
+      <figure class="polaroid pin">
+        <span class="tape"></span>
+        <div class="shot tall"><img alt="Halaman Daftar akun Watchtower" src="assets/Flutter%20Dev/1.png"></div>
+        <figcaption>Daftar akun</figcaption>
+      </figure>
+      <figure class="polaroid pin">
+        <span class="tape blue"></span>
+        <div class="shot tall"><img alt="Halaman Masuk ke akun Watchtower" src="assets/Flutter%20Dev/2.png"></div>
+        <figcaption>Masuk ke akun</figcaption>
+      </figure>
+      <figure class="polaroid pin">
+        <span class="tape yellow"></span>
+        <div class="shot tall"><img alt="Halaman Beranda dan Timeline Hari Ini Watchtower" src="assets/Flutter%20Dev/3.png"></div>
+        <figcaption>Beranda &amp; Timeline Hari Ini</figcaption>
+      </figure>
+      <figure class="polaroid pin">
+        <span class="tape"></span>
+        <div class="shot tall"><img alt="Halaman Kalender Grid Jam Watchtower" src="assets/Flutter%20Dev/4.png"></div>
+        <figcaption>Kalender Grid Jam</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ====== CATATAN PELAJARAN ====== -->
+  <section aria-labelledby="belajar-judul">
+    <div class="sec-head">
+      <h2 id="belajar-judul">Yang saya pelajari</h2>
+      <span class="hand">singkat saja</span>
+    </div>
+    <div class="stickies">
+      <div class="sticky pin">Data Transfer Object (DTO) memisahkan bentuk JSON dari API dengan model UI, sehingga perubahan field backend cukup ditangani di satu lapisan mapping.</div>
+      <div class="sticky pin">Merancang UI Widget di Flutter jauh lebih rapi saat dipecah per komponen kecil dan membaca token warna serta spasi langsung dari Design System.</div>
+      <div class="sticky pin">Menulis PRD dan skenario gagal di awal membuat aturan offline notification, validasi jam jadwal, dan penguncian PIN tidak terlewat saat coding.</div>
+    </div>
+  </section>
+
+  <!-- ====== PENUTUP ====== -->
+  <footer class="end">
+    <span class="type">Ardhie · Sistem Informasi, ITENAS Bandung</span>
+    <div class="end-links">
+      <a class="back" href="index.html">← Semua proyek</a>
+      <a class="back" href="react.html">Proyek berikutnya: React &amp; Node →</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Lightbox: klik foto untuk memperbesar -->
+<dialog id="lightbox" aria-label="Foto diperbesar">
+  <img alt="" src="">
+  <button type="button" id="lightbox-close">Tutup</button>
+</dialog>
+
+<script>
+(function () {
+  var box = document.getElementById('lightbox');
+  var big = box.querySelector('img');
+
+  function applyMediumSize(source) {
+    var nw = source.naturalWidth;
+    var nh = source.naturalHeight;
+    if (!nw || !nh) return;
+    var ratio = nw / nh;
+
+    if (ratio >= 1.25) {
+      big.style.width = 'min(90vw, 760px)';
+      big.style.height = 'auto';
+      big.style.maxWidth = 'min(90vw, 760px)';
+      big.style.maxHeight = '75vh';
+    } else if (ratio <= 0.8) {
+      big.style.height = 'min(75vh, 640px)';
+      big.style.width = 'auto';
+      big.style.maxWidth = 'min(90vw, 540px)';
+      big.style.maxHeight = '75vh';
+    } else {
+      big.style.width = 'min(86vw, 600px)';
+      big.style.height = 'auto';
+      big.style.maxWidth = 'min(86vw, 600px)';
+      big.style.maxHeight = '75vh';
+    }
+  }
+
+  function open(img) {
+    if (!img.getAttribute('src')) return;
+    big.src = img.src;
+    big.alt = img.alt;
+    if (img.naturalWidth && img.naturalHeight) {
+      applyMediumSize(img);
+    } else {
+      big.onload = function () { applyMediumSize(big); };
+    }
+    box.showModal();
+  }
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    img.tabIndex = 0;
+    img.addEventListener('click', function () { open(img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+    });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+
+  var v = document.querySelector('.tv video');
+  var scr = document.querySelector('.tv .screen');
+  if (v && scr) {
+    var syncVideoFit = function () {
+      if (!v.videoWidth || !v.videoHeight) return;
+      if (v.videoHeight >= v.videoWidth) {
+        scr.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
+        v.style.objectFit = 'contain';
+      } else {
+        scr.style.aspectRatio = '9 / 16';
+        v.style.objectFit = 'cover';
+      }
+    };
+    if (v.readyState >= 1) syncVideoFit();
+    else v.addEventListener('loadedmetadata', syncVideoFit);
+  }
+})();
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
